@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_card">#E6181825</color>
+    <color name="border_card">#33FFFFFF</color>
+    <color name="text_primary">#FFFFFFFF</color>
+    <color name="text_secondary">#FFA6ADC8</color>
+    <color name="accent_green">#FF2ECC71</color>
+    <color name="accent_blue">#FF3498DB</color>
+    <color name="tv_bg">#FF0F0F17</color>
+</resources>

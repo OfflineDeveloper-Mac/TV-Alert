@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+
+    <!-- Card Background -->
+    <path
+        android:fillColor="#0F172A"
+        android:pathData="M0,0h320v180h-320z" />
+
+    <!-- Subtle Diagonal Background Shading -->
+    <path
+        android:fillColor="#1E293B"
+        android:pathData="M0,0 L320,0 L320,80 L0,180 Z" />
+
+    <!-- TV Screen Bezel -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#172554"
+        android:pathData="M110,35 L210,35 A6,6 0 0,1 216,41 L216,95 A6,6 0 0,1 210,101 L110,101 A6,6 0 0,1 104,95 L104,41 A6,6 0 0,1 110,35 Z" />
+
+    <!-- Stand -->
+    <path
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M160,101 L160,112" />
+    <path
+        android:strokeColor="#CBD5E1"
+        android:strokeWidth="4"
+        android:strokeLineCap="round"
+        android:pathData="M140,112 L180,112" />
+
+    <!-- Center Bell in Screen -->
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M160,50 C154.5,50 150,54.5 150,60 L150,71 L146,75 L146,78 L174,78 L174,75 L170,71 L170,60 C170,54.5 165.5,50 160,50 Z" />
+    <path
+        android:fillColor="#38BDF8"
+        android:pathData="M157.5,79.5 C157.5,81 158.6,82 160,82 C161.4,82 162.5,81 162.5,79.5 Z" />
+
+    <!-- Wireless Alert Waves -->
+    <path
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M208,26 C214,31 218,38 218,46" />
+    <path
+        android:strokeColor="#60A5FA"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"
+        android:fillColor="#00000000"
+        android:pathData="M216,18 C224,24 229,34 229,46" />
+
+</vector>

@@ -1,0 +1,30 @@
+# Android / Gradle Build output
+*.iml
+.gradle/
+local.properties
+.idea/
+.DS_Store
+build/
+*/build/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Compiled APKs and Signatures (distribute via GitHub Releases; keep repo pure source code)
+*.apk
+*.aab
+*.idsig
+releases/
+
+# Security: Keystores & Signing Keys (NEVER commit private keys to GitHub)
+*.jks
+*.keystore
+release.jks
+
+# CleanYourTV (standalone debloating tool, separate git repo)
+CleanYourTV/
+
+# Temporary / OS files
+*.log
+*.tmp
+*.bak

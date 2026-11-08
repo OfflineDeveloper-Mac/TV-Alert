@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tv_bg"
+    android:orientation="horizontal"
+    android:gravity="center"
+    android:paddingStart="48dp"
+    android:paddingEnd="48dp"
+    android:paddingTop="32dp"
+    android:paddingBottom="32dp">
+
+    <!-- Left Column: TV Status & Controls -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1.2"
+        android:orientation="vertical"
+        android:paddingEnd="32dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="42dp"
+                android:layout_height="42dp"
+                android:src="@drawable/ic_bell"
+                android:tint="#38BDF8"
+                android:contentDescription="TV Alerts" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:text="TV Alerts"
+                android:textColor="#F8FAFC"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_room_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Living Room TV"
+            android:textColor="#38BDF8"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tv_nsd_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="● Auto-Discovery (mDNS): Broadcasting"
+            android:textColor="#22C55E"
+            android:textSize="14sp" />
+
+        <TextView
+            android:id="@+id/tv_ip"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Local Address: 192.168.31.184:8899"
+            android:textColor="#94A3B8"
+            android:textSize="14sp" />
+
+        <!-- Control Buttons Row -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_find_phone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🔔 Ring My Phone"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:focusable="true" />
+
+            <Button
+                android:id="@+id/btn_test"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Test Alert"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:focusable="true" />
+
+            <Button
+                android:id="@+id/btn_rename"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"
+                android:text="Rename TV"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_phone_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Press 'Ring My Phone' to find a lost phone nearby."
+            android:textColor="#64748B"
+            android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <!-- Right Column: Dynamic QR Code Card -->
+    <LinearLayout
+        android:layout_width="260dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_qr_card"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="20dp">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="18dp"
+                android:layout_height="18dp"
+                android:src="@drawable/ic_shield_check"
+                android:contentDescription="Secure" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:text="Secure Dynamic Pairing"
+                android:textColor="#F8FAFC"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/iv_qr"
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:layout_marginTop="12dp"
+            android:background="#FFFFFF"
+            android:padding="6dp"
+            android:contentDescription="Pairing QR Code" />
+
+        <!-- Dynamic PIN Display -->
+        <TextView
+            android:id="@+id/tv_pin_code"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="PIN: --- ---"
+            android:textColor="#38BDF8"
+            android:textSize="17sp"
+            android:letterSpacing="0.08"
+            android:textStyle="bold" />
+
+        <!-- Live Expiry Countdown -->
+        <TextView
+            android:id="@+id/tv_qr_countdown"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="⏱️ Dynamic • Expires in 2:00"
+            android:textColor="#94A3B8"
+            android:textSize="11.5sp" />
+
+        <!-- Manual Refresh Button -->
+        <Button
+            android:id="@+id/btn_refresh_qr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="↻ Rotate Code"
+            android:textSize="11sp"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:focusable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="Single-use token • Auto-rotates"
+            android:textColor="#64748B"
+            android:textSize="10.5sp" />
+    </LinearLayout>
+
+</LinearLayout>
