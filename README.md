@@ -4,6 +4,7 @@
 
 [![Android](https://img.shields.io/badge/Platform-Android_TV_%7C_Google_TV-blue?logo=android)](https://www.android.com/tv/)
 [![Privacy](https://img.shields.io/badge/Privacy-100%25_Local_LAN_(Zero_Cloud)-success?logo=wireguard)](#-privacy--security)
+[![Latest Release](https://img.shields.io/github/v/release/OfflineDeveloper-Mac/TV-Alert?color=emerald)](https://github.com/OfflineDeveloper-Mac/TV-Alert/releases/latest)
 [![License](https://img.shields.io/badge/License-MIT-purple)](#)
 
 ---
@@ -80,11 +81,12 @@ TV Alerts/
 ## 🚀 Getting Started
 
 ### Quick Install (Prebuilt APKs)
-1. Download `TVAlerts-TV.apk` from the `releases/` folder and install on your Android TV via ADB or a USB drive:
+Download the latest binaries directly from [GitHub Releases](https://github.com/OfflineDeveloper-Mac/TV-Alert/releases/latest):
+1. **Android TV**: Download [**`TVAlerts-TV.apk`**](https://github.com/OfflineDeveloper-Mac/TV-Alert/releases/latest/download/TVAlerts-TV.apk) and install via ADB or a USB drive:
    ```bash
-   adb install releases/TVAlerts-TV.apk
+   adb install TVAlerts-TV.apk
    ```
-2. Download `TVAlerts-Phone.apk` on your Android phone and install.
+2. **Android Phone**: Download [**`TVAlerts-Phone.apk`**](https://github.com/OfflineDeveloper-Mac/TV-Alert/releases/latest/download/TVAlerts-Phone.apk) and install on your companion phone.
 3. Open **TV Alerts** on your TV, point your phone's camera at the dynamic QR code on the screen, and you're paired!
 
 ---
