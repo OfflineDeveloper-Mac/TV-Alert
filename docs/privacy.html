@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>TV Alerts – Privacy Policy</title>
+    <style>
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #1a1a2e; line-height: 1.7; }
+        h1 { color: #6c63ff; } h2 { color: #333; border-bottom: 1px solid #eee; padding-bottom: 6px; }
+        strong { color: #e11d48; } .badge { background: #10b981; color: white; border-radius: 4px; padding: 2px 8px; font-size: 0.85em; }
+        footer { margin-top: 48px; color: #888; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <h1>📺 TV Alerts – Privacy Policy</h1>
+    <p><span class="badge">100% Local</span> &nbsp; Last updated: November 2026 &nbsp;|&nbsp; Developer: Prashant Gaurav</p>
+
+    <h2>1. Overview</h2>
+    <p>TV Alerts is a local-network bridge that forwards your phone's notifications and incoming calls to your Android TV / Google TV screen. <strong>No data is ever sent to the internet, to our servers, or to any third party.</strong> All communication happens exclusively over your home Wi-Fi.</p>
+
+    <h2>2. Data We Access</h2>
+    <ul>
+        <li><strong>Notifications:</strong> The app reads notification title, text, and app name from your phone. This requires Android's <em>Notification Listener</em> permission, which you explicitly grant in Settings.</li>
+        <li><strong>Phone Call State:</strong> We detect when a call starts or ends (using <code>READ_PHONE_STATE</code>) so the TV overlay can appear for incoming calls and automatically dismiss when you answer or hang up. We do <strong>not</strong> read phone numbers, call logs, or any caller identity beyond what appears in your notifications.</li>
+        <li><strong>Local Network:</strong> We scan your Wi-Fi (mDNS / NSD) to automatically discover TVs running TV Alerts on the same network.</li>
+    </ul>
+
+    <h2>3. Data We Do NOT Collect</h2>
+    <ul>
+        <li>❌ No personal data is transmitted to the internet</li>
+        <li>❌ No notification content is stored beyond your device RAM</li>
+        <li>❌ No analytics, crash reporting, or advertising SDKs are included</li>
+        <li>❌ No accounts, sign-ins, or cloud services of any kind</li>
+        <li>❌ No microphone, camera, contacts, or location access</li>
+    </ul>
+
+    <h2>4. How Data Flows</h2>
+    <p>When a notification arrives, the app packages the title + body text into a small JSON payload and sends it via HTTP to your TV's local IP address (e.g., <code>192.168.1.x:8899</code>). The TV displays the overlay and discards the data. No copy is retained anywhere.</p>
+
+    <h2>5. Security</h2>
+    <p>Pairing between phone and TV uses a one-time ephemeral token (6-digit PIN + 8-character random nonce, 120 s expiry). Once used, the token is invalidated and cannot be replayed. All LAN traffic stays within your router — it never exits your home network.</p>
+
+    <h2>6. Children's Privacy</h2>
+    <p>TV Alerts is not directed at children under 13. We do not knowingly collect any information from children.</p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>If we update this policy, we will update the "Last updated" date above and notify users via a new app version release note.</p>
+
+    <h2>8. Contact</h2>
+    <p>Questions? Email: <a href="mailto:prashant.gaurav.dev@gmail.com">prashant.gaurav.dev@gmail.com</a><br/>
+    GitHub: <a href="https://github.com/OfflineDeveloper-Mac/TV-Alert">github.com/OfflineDeveloper-Mac/TV-Alert</a></p>
+
+    <footer>© 2026 Prashant Gaurav (OfflineDeveloper-Mac). TV Alerts is open source under the MIT License.</footer>
+</body>
+</html>

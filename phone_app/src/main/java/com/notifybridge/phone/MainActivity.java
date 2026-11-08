@@ -133,10 +133,7 @@ public class MainActivity extends AppCompatActivity {
 
         tvPermStatus = findViewById(R.id.tv_perm_status);
         btnGrantPerm = findViewById(R.id.btn_grant_perm);
-        btnGrantPerm.setOnClickListener(v -> {
-            Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
-            startActivity(intent);
-        });
+        btnGrantPerm.setOnClickListener(v -> showNotificationAccessDisclosure());
 
         SwitchMaterial switchCalls = findViewById(R.id.switch_calls);
         SwitchMaterial switchMessages = findViewById(R.id.switch_messages);
@@ -617,6 +614,32 @@ public class MainActivity extends AppCompatActivity {
             nsdHelper.stopDiscovery();
         }
         super.onDestroy();
+    }
+
+    /**
+     * Play Store REQUIRED: Prominent Disclosure dialog for NotificationListenerService.
+     * Must be shown before directing the user to grant notification access.
+     * Per Google Play policy (Section 4.1 — Sensitive & Restricted Permissions):
+     * Apps must clearly explain what data is accessed and why, before the permission screen.
+     */
+    private void showNotificationAccessDisclosure() {
+        new AlertDialog.Builder(this)
+                .setTitle("📱 Notification Access")
+                .setMessage(
+                        "TV Alerts needs permission to read your phone's notifications so they " +
+                        "can be displayed on your TV screen.\n\n" +
+                        "• What we read: notification title, text, and app icon\n" +
+                        "• What we do: forward it over your local Wi-Fi to your TV\n" +
+                        "• What we don't do: store, upload, or share any notification data\n\n" +
+                        "All data stays on your home network. Nothing is sent to the internet.\n\n" +
+                        "Tap \"Allow Access\" to open Android's notification settings."
+                )
+                .setPositiveButton("Allow Access", (dialog, which) -> {
+                    Intent intent = new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS);
+                    startActivity(intent);
+                })
+                .setNegativeButton("Not Now", null)
+                .show();
     }
 
     private void checkPermission() {

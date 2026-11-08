@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Play Store compliance: allow cleartext only on private LAN ranges.
+    TV Alerts communicates exclusively on the local network — no internet traffic.
+-->
+<network-security-config>
+    <!-- Allow HTTP to any private LAN IP (192.168.x.x, 10.x.x.x, 172.16-31.x.x) -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">192.168.0.0</domain>
+        <domain includeSubdomains="true">10.0.0.0</domain>
+        <domain includeSubdomains="true">172.16.0.0</domain>
+    </domain-config>
+    <!-- All other traffic (internet) uses secure HTTPS only -->
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

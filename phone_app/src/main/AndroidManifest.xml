@@ -1,20 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <!-- Core networking — LAN only, no internet required -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
     <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
-    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
-    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!--
+        READ_PHONE_STATE: used only to detect CALL_STATE_OFFHOOK / IDLE so the TV overlay
+        is dismissed when you answer or hang up. No call logs, numbers, or identifiers
+        are read or transmitted. Declared in Play Console sensitive permissions section.
+    -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+
+    <!--
+        FOREGROUND_SERVICE: required on API 34+ for NotificationListenerService to remain
+        active when the screen is off. No persistent notification is shown — the service
+        is bound by the system (not started by the app).
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <application
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:label="TV Alerts"
-        android:usesCleartextTraffic="true"
+        android:supportsRtl="true"
+        android:networkSecurityConfig="@xml/network_security_config"
         android:theme="@style/Theme.TVAlerts">
 
         <activity
@@ -27,8 +42,8 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Deep link for instant QR pairing via phone camera -->
-            <intent-filter>
+            <!-- Deep link for QR pairing: notifybridge://pair?token=...&exp=... -->
+            <intent-filter android:autoVerify="false">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
@@ -44,6 +59,12 @@
             android:showWhenLocked="true"
             android:turnScreenOn="true" />
 
+        <!--
+            NotificationListenerService — RESTRICTED API.
+            Play Store declaration: Prominent disclosure shown to user BEFORE notification
+            access is granted (see MainActivity.requestNotificationAccess()).
+            Privacy policy: https://offlinedeveloper-mac.github.io/TV-Alert/privacy
+        -->
         <service
             android:name=".BridgeNotificationListener"
             android:label="TV Alerts Forwarder"
